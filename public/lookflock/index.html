@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lookflock case study · Adil Younas</title>
+<meta name="description" content="A 5-day UX sprint for Lookflock: why 300+ ad visitors left confused, and the redesigned ad, homepage and poll flow.">
+<link rel="icon" href="/images/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, confident product designer telling a true story, then what he learned
+IDEA: the same sketchbook as the portfolio: pencil-grey paper, ink type, sticky notes, one emerald accent
+PICTURE: the real Lookflock screens, framed with crop marks, before and after side by side
+COLOUR and TYPE: paper grey + ink, deep emerald accent; Inter Tight, Caveat for margin notes
+LAYOUT: poster title, then one chapter per sprint day
+*/
+:root{--bg:#ECECE9;--paper:#F6F6F3;--ink:#111;--ink-2:#55554F;--ink-3:#8A8A84;--line:#CFCFC9;--em:#1D4A3C;--em-2:#2F6B57;--em-soft:#DDE6E0;--ems:#DDE6E0;--note:#EFE8D3;--warn:#9A3B2E;--warns:#F3DFD9;--hand:'Caveat',cursive;--sans:'Inter Tight',system-ui,-apple-system,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--em);outline-offset:3px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-inline:max(5vw,18px)}
+.hand{font-family:var(--hand);font-weight:600}
+.label{margin:0;font-size:14px;font-weight:500;color:var(--ink-3)}
+.h2{margin:0;font-size:clamp(32px,4.2vw,52px);line-height:1.05;letter-spacing:-.035em;font-weight:700;text-wrap:balance;max-width:20ch}
+.lead{margin:0;font-size:clamp(19px,1.7vw,23px);line-height:1.42;letter-spacing:-.015em;font-weight:500;max-width:40ch;color:var(--ink)}
+p{margin:0}
+.body{color:var(--ink-2);max-width:62ch}
+.body+.body{margin-top:14px}
+section{padding-block:clamp(70px,9vw,130px);border-top:1px solid var(--line)}
+.head{display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(36px,5vw,60px)}
+.note-hand{font-size:23px;color:var(--ink-3);line-height:1.15}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;padding:20px max(3vw,18px);mix-blend-mode:difference;color:#fff;font-size:15px;font-weight:700}
+.nav a{text-decoration:none}
+
+/* frames */
+.frame{position:relative;overflow:hidden;background:#dcdcd7;border-radius:4px}
+.frame img{width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.frame:hover img{transform:scale(1.025)}
+.frame::before,.frame::after{content:"";position:absolute;z-index:2;width:18px;height:18px;pointer-events:none;border:solid var(--ink)}
+.frame::before{top:8px;left:8px;border-width:1px 0 0 1px}
+.frame::after{bottom:8px;right:8px;border-width:0 1px 1px 0}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{font-size:14px;color:var(--ink-3)}
+
+/* hero */
+.hero{padding-top:clamp(110px,14vw,170px);padding-bottom:clamp(50px,6vw,80px);border:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,5vw,70px);align-items:end}
+.hero h1{margin:14px 0 22px;font-size:clamp(44px,6.4vw,92px);line-height:.96;letter-spacing:-.05em;font-weight:800;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--em)}
+.vision-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px dashed var(--em);border-radius:40px;color:var(--em);font-size:14px;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(44px,6vw,70px) 0 0;border-top:1px solid var(--ink)}
+.facts div{padding:16px 16px 0 0}
+.facts dt{font-size:13px;color:var(--ink-3);font-weight:500}
+.facts dd{margin:2px 0 0;font-size:16px;font-weight:600;line-height:1.35}
+.hero-pic{position:relative}
+.hero-pic .note-hand{position:absolute;right:6px;bottom:-40px;transform:rotate(-2deg)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(60px,7vw,90px)}
+.stats div{padding:22px 24px 0 0}
+.stats div+div{padding-left:24px;border-left:1px solid var(--line)}
+.stats dt{font-size:clamp(34px,4vw,54px);font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--em)}
+.stats dd{margin:10px 0 0;color:var(--ink-2);font-size:15px;line-height:1.4;max-width:26ch}
+.small-note{margin-top:14px;font-size:13.5px;color:var(--ink-3)}
+
+/* layouts */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,70px);align-items:start}
+.split.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.sticky{position:sticky;top:100px;display:flex;flex-direction:column;gap:18px}
+.path{display:grid;grid-template-columns:minmax(0,3fr) auto minmax(0,8fr);gap:clamp(14px,2.5vw,30px);align-items:center}
+.arrow{font-size:40px;color:var(--em);font-family:var(--hand)}
+
+/* story */
+.story p{font-size:clamp(20px,1.9vw,25px);line-height:1.42;letter-spacing:-.015em;font-weight:500;margin-bottom:1.05em}
+.story .q{font-weight:600;padding-left:20px;border-left:2px solid var(--em)}
+
+/* sticky-note cards */
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.sn{position:relative;padding:28px 26px 26px;background:var(--note);border-radius:2px;box-shadow:2px 10px 22px -12px rgba(0,0,0,.35)}
+.sn::before{content:"";position:absolute;top:-8px;left:50%;width:38%;height:16px;transform:translateX(-50%) rotate(-2deg);background:rgba(255,255,255,.6);border:1px solid rgba(17,17,17,.1)}
+.sn.sage{background:var(--em-soft)}
+.sn .who{font-size:13px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
+.sn h3{margin:8px 0 10px;font-size:26px;letter-spacing:-.03em;line-height:1.1}
+.sn p{color:var(--ink-2);font-size:16px}
+.sn .need{margin-top:16px;font-family:var(--hand);font-size:26px;color:var(--em);line-height:1}
+.catch{margin-top:clamp(28px,4vw,44px);font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.02em;max-width:40ch}
+.catch b{color:var(--em)}
+
+/* problems */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,36px)}
+.prob{display:flex;flex-direction:column;gap:14px}
+.prob .n{font-family:var(--hand);font-size:34px;color:var(--warn);line-height:1}
+.prob h3{margin:0;font-size:22px;letter-spacing:-.02em;line-height:1.2}
+.prob ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:15.5px}
+.prob li+li{margin-top:4px}
+.feels{align-self:flex-start;padding:5px 12px;border-radius:30px;background:#F3DFD9;color:var(--warn);font-size:14px;font-weight:600}
+.prob .frame{aspect-ratio:4/3}
+.prob .frame img{height:100%;object-fit:cover;object-position:top}
+
+/* journey */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-bottom:clamp(30px,4vw,50px)}
+.flow div{padding:16px 18px 0 0}
+.flow div+div{padding-left:18px;border-left:1px solid var(--line)}
+.flow small{display:block;font-size:13px;color:var(--ink-3);font-weight:500}
+.flow b{font-size:19px;letter-spacing:-.02em}
+.flow div:last-child b{color:var(--warn)}
+
+/* before/after */
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);align-items:start}
+.ba .tagline{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
+.ba .after .tagline{color:var(--em)}
+.ticks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.ticks li{position:relative;padding-left:26px;color:var(--ink-2);font-size:16px}
+.ticks li::before{content:"✓";position:absolute;left:0;color:var(--em);font-weight:800}
+.fix{margin-top:clamp(60px,8vw,100px)}
+.fix-n{font-family:var(--hand);font-size:30px;color:var(--em);line-height:1}
+
+/* divider band */
+.band{background:var(--ink);color:#ECECE9;border:0;padding-block:clamp(90px,12vw,160px)}
+.band .label{color:#8f8f89}
+.band h2{margin:18px 0 20px;font-size:clamp(40px,5.6vw,80px);line-height:1;letter-spacing:-.05em;font-weight:800;max-width:16ch}
+.band h2 em{font-style:normal;color:#8FC2AC}
+.band p{color:#B9B9B3;max-width:56ch;font-size:18px}
+.band .note-hand{color:#8FC2AC;margin-top:24px}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.team div{padding:20px 20px 22px 0;border-bottom:1px solid var(--line)}
+.team div:not(:nth-child(3n+1)){padding-left:20px;border-left:1px solid var(--line)}
+.team b{display:block;font-size:19px;letter-spacing:-.02em}
+.team span{font-size:15px;color:var(--ink-2)}
+.team .me b{color:var(--em)}
+
+/* insights */
+.insights{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,36px)}
+.insights li{padding:24px 22px 26px;background:var(--paper);border:1px solid var(--line);border-radius:3px}
+.insights li:nth-child(2){background:var(--em-soft);border-color:var(--em)}
+.insights .tn{display:block;font-family:var(--hand);font-size:30px;color:var(--em);line-height:1;margin-bottom:10px}
+.insights b{display:block;font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:8px}
+.insights p{font-size:15.5px;color:var(--ink-2)}
+
+/* impact */
+.results{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink);margin:0}
+.results div{padding:18px 14px 0 0}
+.results div+div{padding-left:14px;border-left:1px solid var(--line)}
+.results dt{font-size:clamp(22px,2.3vw,32px);font-weight:700;letter-spacing:-.035em;color:var(--em);white-space:nowrap;line-height:1.1}
+.results dt s{color:var(--ink-3);text-decoration:none;font-weight:500}
+.results dd{margin:6px 0 0;font-size:14px;color:var(--ink-2);line-height:1.35}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px;margin-top:clamp(44px,6vw,70px);padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:4px}
+.chain span{padding:8px 14px;border:1px solid var(--ink);border-radius:40px;font-size:15px;font-weight:600;background:var(--bg)}
+.chain span:last-child{background:var(--em);border-color:var(--em);color:#F1F4F1}
+.chain i{font-style:normal;color:var(--em);font-weight:800}
+.chain-cap{margin-top:12px;color:var(--ink-2);font-size:15.5px;max-width:64ch}
+blockquote{margin:clamp(50px,7vw,80px) 0 0;padding-left:24px;border-left:2px solid var(--em);max-width:34ch}
+blockquote p{font-size:clamp(24px,2.6vw,34px);line-height:1.25;letter-spacing:-.025em;font-weight:600}
+blockquote cite{display:block;margin-top:14px;font-style:normal;font-size:15px;color:var(--ink-3)}
+
+/* reflection */
+.moves{margin-top:clamp(50px,7vw,80px);padding:clamp(26px,4vw,44px);background:var(--note);border-radius:2px;box-shadow:2px 12px 26px -14px rgba(0,0,0,.35);max-width:760px;transform:rotate(-.6deg)}
+.moves p{font-size:clamp(20px,2vw,25px);line-height:1.4;letter-spacing:-.015em;font-weight:500}
+
+/* footer */
+.foot{background:#111;color:#ECECE9;border:0;padding-block:clamp(70px,9vw,110px) 40px}
+.foot .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.foot .big{font-size:clamp(30px,4vw,54px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:40px;border:1px solid #444;text-decoration:none;font-weight:600;font-size:15px;transition:background .3s,border-color .3s}
+.pill:hover{background:var(--em);border-color:var(--em)}
+.foot .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:60px;padding-top:20px;border-top:1px solid #2a2a2a;font-size:14px;color:#8f8f89}
+
+/* hero before/after */
+.bh{display:grid;grid-template-columns:minmax(0,4fr) auto minmax(0,7fr);gap:clamp(10px,1.6vw,20px);align-items:center}
+.bh figure{position:relative}
+.hero .hero-grid{grid-template-columns:1fr;gap:clamp(36px,5vw,60px)}
+.hero h1{max-width:17ch}
+.hero .lead{max-width:52ch}
+.hero-pic .note-hand{position:static;margin-top:14px;text-align:right}
+.bh .tag{align-self:flex-start;padding:5px 12px;border-radius:30px;font-size:13px;font-weight:700}
+.tag.warn{background:var(--warns);color:var(--warn)}.tag.em{background:var(--ems);color:var(--em)}
+.bh-arrow{font-size:46px;color:var(--em);line-height:1}
+/* dots */
+.night{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,70px);align-items:center}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:clamp(4px,.7vw,9px)}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--warn);opacity:.25}
+.dots i.st{background:var(--em);opacity:1}
+.night .big{margin:0 0 6px;font-size:clamp(34px,4vw,52px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:15px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend b{width:14px;height:14px;border-radius:50%;background:var(--warn);opacity:.25}.legend b.st{background:var(--em);opacity:1}
+.expect{margin-top:26px;padding:18px 22px;background:var(--note);border-radius:2px;box-shadow:2px 8px 18px -10px rgba(0,0,0,.3);transform:rotate(-.6deg)}
+.expect p{font-family:var(--hand);font-size:clamp(24px,2.4vw,30px);line-height:1.1}
+.expect small{display:block;margin-top:6px;font-size:13.5px;color:var(--ink-3)}
+/* mindsets */
+.minds{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,4fr);gap:clamp(18px,2.6vw,34px);align-items:stretch}
+.mind{display:flex;flex-direction:column;gap:12px;padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.mind.pri{border-color:var(--em);background:#fff}
+.mind .k{font-size:13px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
+.mind h3{margin:0;font-size:26px;letter-spacing:-.03em;line-height:1.1}
+.mind p{color:var(--ink-2);font-size:16px}
+.mind .need{font-family:var(--hand);font-size:28px;color:var(--em);line-height:1;margin-top:auto}
+.mind.sec .need{color:var(--warn)}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative}
+.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:6px}
+.thumbs .q{position:absolute;right:-6px;top:-14px;font:800 40px/1 var(--sans);color:#D93B78}
+.thumbs.more{grid-template-columns:repeat(4,minmax(0,1fr))}
+.thumbs .plus{display:grid;place-items:center;aspect-ratio:3/4;border:1.5px dashed var(--warn);border-radius:6px;color:var(--warn);font-weight:700;font-size:14px;text-align:center;line-height:1.2}
+.minds .adcol figcaption{margin-top:8px}
+
+/* phone + instagram mockup */
+.ph{position:relative;width:100%;max-width:360px;padding:11px;background:#111;border-radius:48px;box-shadow:0 40px 70px -30px rgba(0,0,0,.45),inset 0 0 0 2px #2a2a2a}
+.ph::before{content:"";position:absolute;top:20px;left:50%;width:92px;height:24px;transform:translateX(-50%);background:#111;border-radius:20px;z-index:3}
+.ph .scr{position:relative;overflow:hidden;border-radius:38px;background:#fff;aspect-ratio:9/19}
+.ig{display:flex;flex-direction:column;height:100%;font-family:-apple-system,system-ui,sans-serif;color:#111}
+.ig-top{display:flex;justify-content:space-between;align-items:center;padding:48px 16px 8px;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.ig-top span{font-size:15px;letter-spacing:2px}
+.ig-who{display:flex;align-items:center;gap:9px;padding:6px 14px 8px;font-size:12.5px;line-height:1.15}
+.ig-who i{width:28px;height:28px;border-radius:50%;background:#1769F5;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #D93B78}
+.ig-who b{display:block;font-size:13px}.ig-who small{color:#777;font-size:11px}
+.ig-img{display:block;width:100%;height:auto}
+.ig-cta{display:flex;justify-content:space-between;padding:10px 14px;background:#D93B78;color:#fff;font-size:13px;font-weight:700}
+.ig-cta.old{background:#7A1734}
+.ig-act{display:flex;gap:14px;padding:10px 14px 2px;font-size:18px}
+.ig-cap{padding:4px 14px;font-size:12px;line-height:1.35;color:#333}.ig-cap b{color:#111}
+/* hero showcase */
+.show{position:relative;margin-top:clamp(40px,5vw,64px);padding:clamp(28px,5vw,70px) clamp(20px,5vw,70px) 0;background:var(--em);border-radius:8px;overflow:hidden;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3.2fr);gap:clamp(16px,3vw,40px);align-items:end}
+.show::before{content:"";position:absolute;width:70%;aspect-ratio:1;right:-20%;top:-40%;border-radius:50%;background:#2F6B57;opacity:.45}
+.browser{position:relative;z-index:1;background:#fff;border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.browser .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#F1F1EE;border-bottom:1px solid #ddd}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:#D4D4CF}
+.browser .bar span{margin-left:12px;padding:4px 14px;background:#fff;border-radius:20px;font-size:12px;color:#777}
+.browser img{display:block;width:100%;height:auto}
+.show .ph{z-index:2;margin-bottom:-90px;justify-self:end;align-self:end}
+.show-cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;padding-top:14px;color:var(--ink-3);font-size:14px}
+.show-cap .hand{font-size:24px;color:var(--em)}
+.meta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:clamp(40px,5vw,60px) 0 0;border-top:1px solid var(--ink)}
+.meta div{padding:16px 16px 0 0}
+.meta dt{font-size:13px;color:var(--ink-3);font-weight:500}
+.meta dd{margin:2px 0 0;font-size:15.5px;font-weight:600;line-height:1.35}
+.hero-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);align-items:end}
+.hero-top h1{margin:14px 0 0;font-size:clamp(40px,5.4vw,78px);max-width:14ch}
+/* night phone */
+.night .ph{justify-self:center}
+
+/* day labels */
+.day{margin:0;align-self:flex-start;display:inline-block;padding:5px 12px;border-radius:30px;background:var(--ems);color:var(--em);font-size:13.5px;font-weight:700}
+.audit{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.audit li{padding:12px 14px;background:var(--warns);color:var(--warn);border-radius:6px;font-size:15px;font-weight:600;line-height:1.35}
+.browser.pb img,.browser.bw img{aspect-ratio:4/3;object-fit:cover;object-position:top}
+.browser.bw img{aspect-ratio:auto}
+.prob .browser{border-radius:8px}
+/* hero showcase 2 */
+.show2{position:relative;margin-top:clamp(40px,5vw,64px);padding:clamp(30px,5vw,64px) clamp(16px,4vw,60px);background:var(--em);border-radius:8px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(12px,3vw,40px);align-items:center;justify-items:center}
+.show2::before{content:"";position:absolute;width:60%;aspect-ratio:1;right:-15%;top:-35%;border-radius:50%;background:#2F6B57;opacity:.45}
+.show2::after{content:"";position:absolute;width:40%;aspect-ratio:1;left:-12%;bottom:-30%;border-radius:50%;background:#2F6B57;opacity:.3}
+.sh-col{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.sh-col .ph{max-width:300px}
+.sh-col figcaption{color:#CFE3D9;font-size:14px;text-align:center}
+.sh-tag{align-self:center;padding:6px 14px;border-radius:30px;font-size:13.5px;font-weight:700}
+.sh-tag.warn{background:var(--warns);color:var(--warn)}.sh-tag.em{background:#fff;color:var(--em)}
+.sh-mid{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sh-mid .hand{font-size:30px;color:#8FC2AC}
+.toast{position:absolute;z-index:4;right:-6%;top:22%;max-width:190px;padding:10px 14px;background:#fff;border-radius:14px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);font-size:13px;line-height:1.35;color:var(--ink)}
+.toast b{display:block;color:#128C7E;font-size:12px}
+/* poll screen */
+.poll{display:flex;flex-direction:column;gap:10px;height:100%;padding:46px 16px 16px;font-family:-apple-system,system-ui,sans-serif;color:#111}
+.pl-top{display:flex;justify-content:space-between;align-items:center}
+.pl-top b{display:flex;align-items:center;gap:6px;color:#1769F5;font-size:15px}
+.pl-top b i{width:16px;height:16px;border-radius:4px;background:#1769F5}
+.live{padding:3px 9px;border-radius:20px;background:#EAF1FE;color:#1769F5;font-size:11px;font-weight:700}
+.pl-q{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
+.pl-sub{font-size:11.5px;color:#888}
+.opt{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding:8px;border-radius:12px}
+.opt.win{background:#EAF1FE;box-shadow:inset 0 0 0 1.5px #1769F5}
+.opt img{width:58px;height:74px;object-fit:cover;object-position:top;border-radius:8px}
+.opt p{display:flex;justify-content:space-between;font-size:14px}
+.opt p em{font-style:normal;font-weight:800;color:#55554F}.opt.win p em{color:#1769F5}
+.opt small{font-size:11px;color:#888}
+.bar{display:block;height:7px;margin-top:6px;border-radius:4px;background:#E6EAF0}
+.bar s{display:block;height:100%;border-radius:4px;background:#B9BEC7}.opt.win .bar s{background:#1769F5}
+.avs{display:flex;align-items:center;margin-top:6px}
+.avs i{width:18px;height:18px;border-radius:50%;border:2px solid #fff;margin-right:-5px;background:#E9B8A7}
+.avs i:nth-child(2){background:#C9A27E}.avs i:nth-child(3){background:#8FB3A5}.avs i:nth-child(4){background:#D7C3E6}
+.avs small{margin-left:10px}
+.pl-win{align-self:flex-start;margin-top:auto;padding:7px 12px;border-radius:20px;background:#DDE6E0;color:#1D4A3C;font-size:12.5px;font-weight:700}
+/* before/after phones */
+.ba2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:18px}
+.ba2 figure{align-items:center}
+.ba2 .ph{max-width:300px}
+.ba2 figcaption{text-align:center}
+.ba-notes{align-self:center}
+.btn-ink{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:40px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600}
+.btn-ink:hover{background:var(--em)}
+
+/* motion */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .night,.minds,.hero-top{grid-template-columns:1fr}
+  .ba2{grid-template-columns:1fr 1fr}.ba-notes{grid-column:1/-1}
+  .toast{right:2%}
+  .meta{grid-template-columns:1fr 1fr;row-gap:12px}
+  .show{grid-template-columns:1fr}.show .ph{justify-self:center;max-width:260px;margin-top:-40px}
+  .minds .adcol{max-width:360px}
+  .hero-grid,.split,.split.rev{grid-template-columns:1fr}
+  .sticky{position:static}
+  .three,.insights{grid-template-columns:1fr 1fr}
+  .results{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
+  .results div:nth-child(4){padding-left:0;border-left:0}
+  .facts{grid-template-columns:1fr 1fr;row-gap:12px}
+  .team{grid-template-columns:1fr 1fr}
+  .team div,.team div:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+  .team div:nth-child(2n){padding-left:20px;border-left:1px solid var(--line)}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .three,.insights,.notes,.ba,.team{grid-template-columns:1fr}
+  .team div:nth-child(2n){padding-left:0;border-left:0}
+  .stats,.flow{grid-template-columns:1fr}
+  .stats div,.stats div+div,.flow div,.flow div+div{padding:16px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .results{grid-template-columns:1fr 1fr}
+  .results div,.results div+div{padding:14px 0 0;border-left:0}
+  .path{grid-template-columns:1fr}
+  .bh{grid-template-columns:1fr}
+  .show2{grid-template-columns:1fr}.sh-mid svg{transform:rotate(90deg)}
+  .audit{grid-template-columns:1fr}
+  .ba2{grid-template-columns:1fr}.bh-arrow{transform:rotate(90deg);justify-self:center}
+  .dots{grid-template-columns:repeat(15,minmax(0,1fr))}
+  .arrow{transform:rotate(90deg);justify-self:center}
+  .hero-pic .note-hand{position:static;margin-top:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+/* one-month section */
+.team.t3{grid-template-columns:1fr;border-top:1px solid var(--ink)}
+.team.t3 div,.team.t3 div:not(:nth-child(3n+1)){padding:18px 0;border-left:0;border-bottom:1px solid var(--line)}
+.weeks{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.weeks li{padding:16px 14px 18px;background:var(--paper);border:1px solid var(--line);border-radius:3px}
+.weeks span{display:block;font:600 22px/1 var(--hand);color:var(--em);margin-bottom:8px}
+.weeks b{display:block;font-size:16px;letter-spacing:-.01em;margin-bottom:4px}
+.weeks p{font-size:14px;color:var(--ink-2);line-height:1.45}
+.vol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 clamp(50px,6vw,80px);border-top:1px solid var(--ink)}
+.vol div{padding:22px 20px 0 0}
+.vol div+div{padding-left:20px;border-left:1px solid var(--line)}
+.vol dt{font-size:clamp(44px,5.4vw,76px);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--em)}
+.vol dd{margin:10px 0 0;font-size:16px;font-weight:600;line-height:1.3}
+.vol small{display:block;margin-top:4px;font-size:14px;font-weight:400;color:var(--ink-3)}
+.h3m{margin:8px 0 20px;font-size:clamp(22px,2.2vw,28px);line-height:1.15;letter-spacing:-.03em;font-weight:700;max-width:24ch}
+.survey{grid-template-columns:1fr 1fr}
+.hbars p{display:grid;grid-template-columns:190px 1fr 48px;align-items:center;gap:12px;padding:7px 0;font-size:15px;color:var(--ink-2)}
+.hbars i{height:14px;border-radius:2px;background:linear-gradient(90deg,var(--em) var(--w),var(--em-soft) var(--w))}
+.hbars b{text-align:right;color:var(--ink);font-size:15px}
+.callout{margin-top:22px;padding:18px 20px;background:var(--note);border-radius:2px;font:600 24px/1.15 var(--hand);color:#2a2a26;box-shadow:2px 6px 14px -8px rgba(0,0,0,.3);transform:rotate(-.6deg)}
+.callout small{display:block;margin-top:8px;font:500 13px/1.3 var(--sans);color:var(--ink-3)}
+.iters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
+.iters article{padding:22px 22px 24px;background:var(--paper);border:1px solid var(--line);border-radius:3px;display:flex;flex-direction:column;gap:12px}
+.iters .n{font:600 24px/1 var(--hand);color:var(--ink-3)}
+.iters .saw{font-size:16px;color:var(--ink);font-weight:500;padding-left:14px;border-left:2px solid var(--warn)}
+.iters .did{font-size:15px;color:var(--ink-2);padding-left:14px;border-left:2px solid var(--em)}
+.results2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0 0;border-top:1px solid var(--ink)}
+.results2 div{padding:20px 18px 0 0}
+.results2 div+div{padding-left:18px;border-left:1px solid var(--line)}
+.results2 dt{font-size:clamp(24px,2.6vw,36px);font-weight:700;letter-spacing:-.04em;color:var(--em);white-space:nowrap}
+.results2 dt i{font-style:normal;color:var(--ink-3);font-weight:500}
+.results2 dd{margin:6px 0 0;font-size:14.5px;color:var(--ink-2);line-height:1.4}
+.adtest{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,70px);align-items:start;margin-top:clamp(60px,8vw,100px);padding-top:clamp(30px,4vw,44px);border-top:1px solid var(--line)}
+.cmp{border-top:1px solid var(--ink)}
+.cmp .row{display:grid;grid-template-columns:1fr 100px 100px;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;align-items:baseline}
+.cmp .hd{font-size:13px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.cmp .o{color:var(--ink-3);font-weight:600;text-decoration:line-through;text-decoration-color:rgba(154,59,46,.45)}
+.cmp .g{color:var(--em);font-weight:800;font-size:20px;letter-spacing:-.02em}
+.funnel{width:100%;height:auto;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:10px}
+.biz{margin-top:clamp(60px,8vw,100px);padding-top:clamp(30px,4vw,44px);border-top:1px solid var(--line)}
+.concept{font-size:12.5px;color:#77776f;margin-top:6px}
+@media (max-width:900px){.weeks,.vol,.results2{grid-template-columns:1fr 1fr}.vol div:nth-child(3),.results2 div:nth-child(3){padding-left:0;border-left:0}.vol div:nth-child(n+3),.results2 div:nth-child(n+3){margin-top:18px}.survey,.adtest,.iters{grid-template-columns:1fr}}
+@media (max-width:560px){.weeks,.vol,.results2{grid-template-columns:1fr}.vol div,.vol div+div,.results2 div,.results2 div+div{padding-left:0;border-left:0}.hbars p{grid-template-columns:96px 1fr 40px}.cmp .row{grid-template-columns:1fr 64px 64px;font-size:14.5px}}
+
+
+/* personas */
+.personas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,34px)}
+.pc{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.6vw,32px);background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.pc.pri{background:#fff;border-color:var(--em)}
+.tag-p{align-self:flex-start;padding:4px 12px;border-radius:40px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--em);color:#fff}
+.pc.sec .tag-p{background:transparent;color:var(--ink-2);border:1px solid var(--ink-3)}
+.pc h3{margin:0;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.035em;line-height:1}
+.mind-l{font-size:17px;font-weight:600;color:var(--ink)}
+.pc .thumbs{max-width:300px}
+.quote{padding:14px 16px;background:var(--note);border-radius:2px;font:600 23px/1.15 var(--hand);color:#2a2a26;transform:rotate(-.5deg);box-shadow:2px 5px 12px -8px rgba(0,0,0,.3)}
+.pc.pri .quote{background:var(--em-soft);color:var(--em)}
+.quote small{display:block;margin-top:6px;font:500 13px/1.3 var(--sans);color:var(--ink-3)}
+.pc dl{margin:4px 0 0;border-top:1px solid var(--line)}
+.pc dl div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pc dt{font-size:13px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.pc dd{margin:0;font-size:15.5px;color:var(--ink-2)}
+.pc dl div:last-child dd{color:var(--em);font-weight:600}
+.pnote{margin-top:clamp(24px,3vw,36px);max-width:62ch;color:var(--ink-2);font-size:16px}
+.pnote b{color:var(--ink)}
+.ploop{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px}
+.ploop span{padding:8px 16px;border:1px dashed var(--ink-3);border-radius:40px;font-size:15px;font-weight:600}
+.ploop span.e{border:1px solid var(--em);background:var(--em);color:#fff}
+.ploop i{font-style:normal;color:var(--ink-3)}
+@media (max-width:760px){.personas{grid-template-columns:1fr}.pc dl div{grid-template-columns:1fr;gap:2px}}
+
+/* uniform media stage with a cropped phone mockup */
+.stage{position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:8px;background:linear-gradient(160deg,#E4E4DF,#D6D6D0);display:flex;justify-content:center;padding-top:16px;border:1px solid var(--line)}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,rgba(214,214,208,.95));pointer-events:none}
+.stage .ph{width:58%;max-width:none;flex:none;align-self:flex-start;padding:7px;border-radius:30px;box-shadow:0 24px 40px -24px rgba(0,0,0,.5),inset 0 0 0 2px #2a2a2a}
+.stage .ph::before{top:12px;width:30%;height:14px}
+.stage .ph .scr{border-radius:24px}
+.stage .ig-top{padding:30px 12px 6px;font-size:15px}
+.stage .ig-who{padding:4px 10px 6px;font-size:11px}.stage .ig-who i{width:22px;height:22px}
+.stage .ig-act,.stage .ig-cap{font-size:12px}
+.stage.tall{aspect-ratio:auto;flex:1;min-height:320px}
+.stage.tall .ph{width:74%}
+.minds .adcard{gap:12px}
+.minds .adcard p{margin-top:auto}
+
+.prob .stage{display:block;aspect-ratio:auto;padding:0}
+.prob .stage::before{content:"";display:block;padding-top:calc(75% + var(--barh,27px))}
+.prob .stage .ph{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:52%}
+
+.minds{grid-template-columns:repeat(3,minmax(0,1fr))}
+.adphone{position:relative;overflow:hidden;min-height:340px}
+.adphone .ph{position:absolute;top:0;left:50%;transform:translateX(-50%);width:82%;max-width:none;padding:8px;border-radius:36px}
+.adphone .ph .scr{border-radius:28px}
+.adphone .ph::before{top:14px;width:30%;height:16px}
+.adphone::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+@media (max-width:900px){.minds{grid-template-columns:1fr}.adphone{min-height:420px;max-width:340px;width:100%;justify-self:center}}
+
+.aud{margin-top:clamp(50px,6vw,80px)}
+.audbar{display:flex;height:52px;margin:14px 0 16px;border-radius:4px;overflow:hidden;font-size:14px;font-weight:600}
+.audbar span{display:flex;align-items:center;padding:0 16px;white-space:nowrap;overflow:hidden}
+.audbar .d{background:var(--em);color:#fff}
+.audbar .s{background:var(--warns);color:var(--warn)}
+@media (max-width:560px){.hbars p{grid-template-columns:120px 1fr 40px}.audbar{font-size:12px}}
+/* month v2 */
+.chan{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.chan li{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.chan b{font-size:17px;letter-spacing:-.01em}.chan span{color:var(--ink-2);font-size:15.5px}
+.tasks ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tasks li{display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:4px;font-size:15.5px;font-weight:500;line-height:1.35}
+.tasks li span{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--em);color:var(--em);font:600 18px/1 var(--hand)}
+.res3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
+.res3 article{display:flex;flex-direction:column;gap:10px;padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.res3 .n{font:600 32px/1 var(--hand);color:var(--em)}
+.res3 h3{margin:0 0 6px;font-size:21px;letter-spacing:-.02em;line-height:1.2}
+.res3 .q{font-size:13.5px;color:var(--ink-3);margin-top:8px;line-height:1.35}
+.res3 .why{margin-top:10px;padding-left:12px;border-left:2px solid var(--em);font-size:14.5px;color:var(--ink-2)}
+.bbar p{display:grid;grid-template-columns:62px 1fr 46px;align-items:center;gap:10px;padding:4px 0;font-size:13.5px;color:var(--ink-3)}
+.bbar i{display:block;height:12px;border-radius:2px;background:linear-gradient(90deg,#B9B9B2 var(--w),#E4E4DF var(--w))}
+.bbar b{text-align:right;font-size:15px;color:var(--ink-3)}
+.bbar .nw span{color:var(--ink);font-weight:600}
+.bbar .nw i{background:linear-gradient(90deg,var(--em) var(--w),var(--em-soft) var(--w))}
+.bbar .nw b{color:var(--em);font-size:18px;font-weight:800}
+.feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:center}
+.feat+.feat{margin-top:clamp(60px,8vw,110px)}
+.feat.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.feat.rev figure{order:2}
+.feat figure{margin:0}.feat .browser img{aspect-ratio:auto;width:100%;height:auto}
+.ftxt .body{margin-bottom:18px}
+.ftxt .stat{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.ftxt .stat b{color:var(--em);font-size:20px;letter-spacing:-.02em;margin-right:4px}
+@media (max-width:900px){.tasks ol,.res3{grid-template-columns:1fr 1fr}.feat,.feat.rev{grid-template-columns:1fr}.feat.rev figure{order:0}.chan li{grid-template-columns:1fr;gap:2px}}
+@media (max-width:560px){.tasks ol,.res3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a href="/">Adil Younas</a>
+  <a href="/#work">← All work</a>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero wrap">
+  <div class="hero-top">
+    <div>
+      <p class="label">Case study · Lookflock</p>
+      <h1>From 300 confused clicks to <em>a poll the whole family can answer.</em></h1>
+    </div>
+    <p class="lead">Lookflock helps brides choose between dresses they already love, by asking the people they trust. One Instagram ad brought 300+ visitors in a night, and most left confused. In a 5-day sprint I found out why and redesigned the ad, the homepage and the poll flow.</p>
+  </div>
+  <dl class="meta">
+    <div><dt>Role</dt><dd>Product Designer</dd></div>
+    <div><dt>Timeline</dt><dd>5-day sprint</dd></div>
+    <div><dt>Research</dt><dd>Landing page audit, bridal shop interviews, competitor research</dd></div>
+    <div><dt>Tools</dt><dd>FigJam, Figma, coded prototype</dd></div>
+    <div><dt>Delivered</dt><dd>New ad, homepage, poll flow, hero video</dd></div>
+  </dl>
+  <div class="show2">
+    <figure class="sh-col">
+      <span class="sh-tag warn">300+ confused taps</span>
+      <div class="ph"><div class="scr"><div class="ig">
+        <div class="ig-top">Instagram <span>♡ ➤</span></div>
+        <div class="ig-who"><i></i><div><b>lookflock</b><small>Sponsored</small></div></div>
+        <img class="ig-img" src="img/old-ad-post.webp" alt="The original ad: Are you confused to select the dress? with a Shop now button" width="730" height="974">
+        <div class="ig-act">♡ ◯ ➤</div>
+        <div class="ig-cap"><b>1,284 likes</b></div>
+      </div></div></div>
+      <figcaption>Before · the ad that read like a sale</figcaption>
+    </figure>
+    <div class="sh-mid" aria-hidden="true"><span class="hand">5 days</span><svg viewBox="0 0 120 40" width="120" height="40"><path d="M4 24 C36 6 72 38 108 18" stroke="#8FC2AC" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M94 11 L110 17 L101 31" stroke="#8FC2AC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <figure class="sh-col">
+      <span class="sh-tag em">votes from the people she trusts</span>
+      <div class="ph"><div class="scr"><div class="poll">
+        <div class="pl-top"><b><i></i>lookflock</b><span class="live">● Live</span></div>
+        <p class="pl-q">Which one for my Walima?</p>
+        <p class="pl-sub">Ayesha · shared with Family</p>
+        <div class="opt win"><img src="img/dress2.webp" alt="Peach dress"><div><p><b>Peach</b><em>62%</em></p><small>18 votes</small><span class="bar"><s style="width:62%"></s></span><span class="avs"><i></i><i></i><i></i><i></i><small>+14</small></span></div></div>
+        <div class="opt"><img src="img/dress1.webp" alt="Maroon dress"><div><p><b>Maroon</b><em>25%</em></p><small>7 votes</small><span class="bar"><s style="width:25%"></s></span></div></div>
+        <div class="opt"><img src="img/dress3.webp" alt="Navy dress"><div><p><b>Navy</b><em>13%</em></p><small>4 votes</small><span class="bar"><s style="width:13%"></s></span></div></div>
+        <span class="pl-win">Peach is the top pick</span>
+      </div></div></div>
+      <div class="toast"><b>Family</b>Ammi: Peach. Final answer.</div>
+      <figcaption>After · a poll the family answers in WhatsApp</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- DAY 1 -->
+<section class="wrap" id="day1">
+  <div class="split">
+    <div class="sticky rv">
+      <p class="day">Day 1 · Find the blockage</p>
+      <h2 class="h2">300+ people tapped the ad in one night. Most left confused.</h2>
+    </div>
+    <div class="rv">
+      <p class="lead">Lookflock ran one sponsored Instagram post. Overnight, more than 300 people tapped through to the website, and most of them bounced within seconds.</p>
+      <p class="body" style="margin-top:18px">As part of their hiring process, Lookflock gave me five days: run usability research on the landing page, find out why visitors were leaving, and redesign the flow so a first-time visitor understands it in one glance.</p>
+      <p class="body">Day one went into understanding what was blocking people and planning interviews. My first audit of the landing page found four surface issues:</p>
+      <ul class="audit">
+        <li>Casual western looks shown to a wedding audience</li>
+        <li>No clear call to action above the fold</li>
+        <li>A poll process that was never explained</li>
+        <li>Visitors unsure they were in the right place</li>
+      </ul>
+      <figure style="margin-top:30px">
+        <div class="browser bw"><div class="bar"><i></i><i></i><i></i><span>lookflock.com · before</span></div><img src="img/old-site.webp" alt="Original Lookflock landing page: Discover fashion, Decide together, with Zara, COS and Mango looks" width="1600" height="811"></div>
+        <figcaption>Before · the landing page the ad sent people to</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 2a -->
+<section class="wrap">
+  <div class="head rv">
+    <p class="day">Day 2 · Recreate the real journey</p>
+    <h2 class="h2">Visitors came from an ad, so I tested from the ad.</h2>
+    <p class="body">I built an interactive prototype of the real path: an Instagram feed with the sponsored post, linked to the old website. A hidden session log recorded every tap, scroll and form error, so I could see exactly where people got lost.</p>
+  </div>
+  <div class="night rv">
+    <figure style="align-items:center">
+      <div class="ph"><div class="scr"><div class="ig">
+        <div class="ig-top">Instagram <span>♡ ➤</span></div>
+        <div class="ig-who"><i></i><div><b>lookflock</b><small>Sponsored</small></div></div>
+        <img class="ig-img" src="img/old-ad-post.webp" alt="The original sponsored post: Are you confused to select the dress? with a Shop now button" width="730" height="974">
+        <div class="ig-act">♡ ◯ ➤</div>
+        <div class="ig-cap"><b>1,284 likes</b></div>
+        <div class="ig-cap"><b>lookflock</b> Are you confused to select the dress?</div>
+      </div></div></div>
+      <figcaption style="text-align:center">The sponsored post, as recreated in my prototype</figcaption>
+    </figure>
+    <div>
+      <p class="big">One night. 300+ taps.</p>
+      <p class="body" style="margin-bottom:22px">Each dot is one visitor. Most left within seconds.</p>
+      <div class="dots" id="dots" aria-label="300 dots, most faded to show visitors who left"></div>
+      <div class="legend"><span><b></b>left within seconds</span><span><b class="st"></b>stayed to look around</span></div>
+      <div class="expect"><p>"Is this a dress shop? Where are the bridal clothes?"</p><small>What visitors expected after an ad that said "Shop now"</small></div>
+      <p class="small-note">Illustrative: Lookflock shared the 300+ taps, not the exact bounce rate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 2b -->
+<section class="wrap">
+  <div class="split">
+    <div class="sticky rv">
+      <p class="day">Day 2 · Go where the users are</p>
+      <h2 class="h2">I couldn't find brides online, so I went to the shops.</h2>
+    </div>
+    <div class="story rv">
+      <p>Brides-to-be are busy, and a stranger asking for twenty minutes doesn't make the list. Outreach through friends and family went nowhere before the deadline.</p>
+      <p>So I went to bridal clothing shops and spoke to people while they shopped. Most were stressed and didn't want to talk. Then I met Sidra.</p>
+      <p class="q">She wasn't the bride. She was choosing dresses to suggest to her sister, and she quietly browsed Pinterest and Instagram for more options before showing her anything.</p>
+      <p>The conversation wasn't recorded on camera, so I wrote everything down on sticky notes the same evening.</p>
+      <figure style="margin-top:10px">
+        <div class="frame"><img src="img/notes.webp" alt="Handwritten sticky notes from the interview with Sidra" width="1306" height="985"></div>
+        <figcaption>Interview notes from the session with Sidra</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 3a · PERSONAS -->
+<section class="wrap">
+  <div class="head rv">
+    <p class="day">Day 3 · Two personas</p>
+    <h2 class="h2">Two mindsets around one wedding.</h2>
+    <p class="body">Documenting the interviews showed two kinds of people around every wedding outfit. Lookflock is built for the first. The old ad was pulling in the second.</p>
+  </div>
+  <div class="personas rv">
+    <article class="pc pri">
+      <span class="tag-p">Primary</span>
+      <h3>The Bride</h3>
+      <p class="mind-l">Has too many good options. Can't pick one.</p>
+      <div class="thumbs"><img src="img/dress2.webp" alt="Peach dress"><img src="img/dress1.webp" alt="Maroon dress"><img src="img/dress3.webp" alt="Navy dress"><span class="q" aria-hidden="true">?</span></div>
+      <p class="quote">"I like all three. Which one looks best on me?"</p>
+      <dl>
+        <div><dt>Situation</dt><dd>Options already suggested by family, friends and fiancé</dd></div>
+        <div><dt>Needs</dt><dd>A decision she feels sure about</dd></div>
+        <div><dt>Lookflock gives</dt><dd>A poll her trusted people vote on</dd></div>
+      </dl>
+    </article>
+    <article class="pc sec">
+      <span class="tag-p">Secondary</span>
+      <h3>The Bride's family</h3>
+      <p class="mind-l">Wants to see more, so she can suggest.</p>
+      <div class="thumbs more"><img src="img/dress1.webp" alt=""><img src="img/dress3.webp" alt=""><span class="plus">+ more</span><span class="plus">+ more</span></div>
+      <p class="quote">"Let me find a few more before I show her." <small>Sidra, the bride's sister</small></p>
+      <dl>
+        <div><dt>Situation</dt><dd>Browses Pinterest and Instagram on her own</dd></div>
+        <div><dt>Needs</dt><dd>More options to suggest</dd></div>
+        <div><dt>Lookflock gives</dt><dd>Fresh picks, one tap to "Add to poll"</dd></div>
+      </dl>
+    </article>
+  </div>
+  <p class="pnote rv"><b>Why "the bride"?</b> She stands for anyone stuck between options they already like. On a wedding, that's often her mother or sister too, choosing their own outfit. The bride is simply the busiest of them: she decides, everyone else suggests.</p>
+  <div class="ploop rv" aria-label="The family's picks end up in the bride's poll">
+    <span>The family finds options</span><i>→</i><span>adds them to her poll</span><i>→</i><span class="e">the bride decides</span>
+  </div>
+  <p class="catch rv">The catch: Lookflock is built for <b>the bride</b>, but the old ad pulled in <b>her family's mindset</b>. They came for a shop, found no shop, and left.</p>
+</section>
+
+<!-- DAY 3a -->
+<section class="wrap">
+  <div class="head rv">
+    <p class="day">Day 3 · Make sense of it</p>
+    <h2 class="h2">The ad was talking to the wrong person.</h2>
+    <p class="body">Documenting the interviews showed that the post was attracting two kinds of people, and only one of them was who Lookflock is built for. I spent three of the five days just finding who our real audience is.</p>
+  </div>
+  <div class="minds rv">
+    <div class="adphone" aria-label="What they saw: the original ad"><div class="ph"><div class="scr"><div class="ig">
+          <div class="ig-top">Instagram <span>♡ ➤</span></div>
+          <div class="ig-who"><i></i><div><b>lookflock</b><small>Sponsored</small></div></div>
+          <img class="ig-img" src="img/old-ad-post.webp" alt="The original ad: Are you confused to select the dress? with a Shop now button" width="730" height="974">
+          <div class="ig-act">♡ ◯ ➤</div><div class="ig-cap"><b>1,284 likes</b></div>
+        </div></div></div></div>
+    <article class="mind pri">
+      <span class="k">Who Lookflock is built for · primary</span>
+      <h3>The bride</h3>
+      <div class="thumbs"><img src="img/dress2.webp" alt="Peach dress"><img src="img/dress1.webp" alt="Maroon dress"><img src="img/dress3.webp" alt="Navy dress"><span class="q" aria-hidden="true">?</span></div>
+      <p>She already has options she loves, suggested by friends, family and her fiancé. She likes all three. She just can't pick which one looks best on her.</p>
+      <p class="need">needs: a decision</p>
+    </article>
+    <article class="mind sec">
+      <span class="k">Who the ad pulled in · secondary</span>
+      <h3>Option-seekers, like Sidra</h3>
+      <div class="thumbs more"><img src="img/dress1.webp" alt=""><img src="img/dress3.webp" alt=""><span class="plus">+ more</span><span class="plus">+ more</span></div>
+      <p>A post full of dresses with "Shop now" read like a clothing sale. Most visitors came to browse more dresses, the same mindset as Sidra, the bride's sister, who wanted more options to suggest.</p>
+      <p class="need">needs: more options</p>
+    </article>
+  </div>
+  <p class="catch rv">The catch: Lookflock is built for <b>the bride</b>, but the old ad pulled in <b>Sidra's mindset</b>. They came for a shop, found no shop, and left.</p>
+</section>
+
+<!-- DAY 3b -->
+<section class="wrap">
+  <div class="head rv">
+    <p class="day">Day 3 · What was broken</p>
+    <h2 class="h2">Three problems broke the journey, one after another.</h2>
+  </div>
+  <div class="three">
+    <article class="prob rv">
+      <div class="stage"><div class="ph"><div class="scr"><div class="ig">
+          <div class="ig-top">Instagram <span>♡ ➤</span></div>
+          <div class="ig-who"><i></i><div><b>lookflock</b><small>Sponsored</small></div></div>
+          <img class="ig-img" src="img/old-ad-post.webp" alt="The original ad: Are you confused to select the dress? with a Shop now button" width="730" height="974">
+          <div class="ig-act">♡ ◯ ➤</div><div class="ig-cap"><b>1,284 likes</b></div>
+        </div></div></div></div>
+      <span class="n">one</span>
+      <h3>The post attracted the wrong people</h3>
+      <ul><li>Dresses dominate, so the "Are you confused?" headline gets lost</li><li>"Shop now" reads like a clothing sale</li><li>It pulls in option-seekers, not deciders</li></ul>
+      <span class="feels">Visitor expects: a dress shop</span>
+    </article>
+    <article class="prob rv">
+      <div class="browser pb"><div class="bar"><i></i><i></i><i></i></div><img src="img/old-site.webp" alt="Original website hero with casual western fashion" width="1600" height="811"></div>
+      <span class="n">two</span>
+      <h3>The website didn't welcome the right ones</h3>
+      <ul><li>Casual western looks for a wedding audience</li><li>"Discover fashion" says shopping, not deciding</li><li>No call to action above the fold</li></ul>
+      <span class="feels">Visitor feels: am I in the right place?</span>
+    </article>
+    <article class="prob rv">
+      <div class="browser pb"><div class="bar"><i></i><i></i><i></i></div><img src="img/old-process.webp" alt="Original poll section shown as a static picture" width="1600" height="803"></div>
+      <span class="n">three</span>
+      <h3>The process was never explained</h3>
+      <ul><li>The poll only appears mid-page, as a static picture</li><li>No steps for adding looks, sharing or seeing votes</li><li>A sign-up form comes before any value</li></ul>
+      <span class="feels">Visitor thinks: what do I do here?</span>
+    </article>
+  </div>
+</section>
+
+<!-- DAY 3c -->
+<section class="wrap">
+  <div class="head rv">
+    <p class="day">Day 3 · Mapping the journey</p>
+    <h2 class="h2">Every step broke the next expectation.</h2>
+  </div>
+  <figure class="rv" style="margin-bottom:clamp(40px,5vw,70px)"><div class="frame"><img src="img/v-journey.webp" alt="Journey map: the ad, what they expect, what they see, what they do, with a feeling line falling from curious to gone, and the fix for each step" width="800" height="500"></div></figure>
+  <div class="split rev">
+    <figure class="rv"><div class="frame"><img src="img/figjam-map.webp" alt="FigJam board mapping user types, interview notes and the two problems" width="1600" height="668"></div><figcaption>The research board in FigJam: two user types → interview notes → the problems</figcaption></figure>
+    <div class="rv">
+      <p class="lead">The 300+ visitors weren't all people stuck choosing a wedding dress. The usability issues were symptoms. The root cause was attracting the wrong mindset.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 4 -->
+<section class="wrap">
+  <div class="head rv">
+    <p class="day">Day 4 · Pivot under a deadline</p>
+    <h2 class="h2">No brides to interview, so I studied what brides already use.</h2>
+    <p class="body">With the deadline close and no brides reachable, I switched to competitor research, including Weddie.app, to see what brides already expect. It gave me one clear vision: <b style="color:var(--ink)">help brides make their decision with the people they trust.</b> The same day I fixed the post and drew mid-fidelity wireframes of the website.</p>
+  </div>
+  <div class="rv">
+    <p class="fix-n">fixing the post</p>
+    <div class="ba2">
+      <figure><span class="sh-tag warn">Before</span>
+        <div class="ph"><div class="scr"><div class="ig">
+          <div class="ig-top">Instagram <span>♡ ➤</span></div>
+          <div class="ig-who"><i></i><div><b>lookflock</b><small>Sponsored</small></div></div>
+          <img class="ig-img" src="img/old-ad-post.webp" alt="The original ad" width="730" height="974">
+          <div class="ig-act">♡ ◯ ➤</div><div class="ig-cap"><b>1,284 likes</b></div>
+        </div></div></div>
+        <figcaption>A wall of dresses and "Shop now": reads like a sale</figcaption></figure>
+      <figure><span class="sh-tag em">After</span>
+        <div class="ph"><div class="scr"><div class="ig">
+          <div class="ig-top">Instagram <span>♡ ➤</span></div>
+          <div class="ig-who"><i></i><div><b>lookflock</b><small>Sponsored</small></div></div>
+          <img class="ig-img" src="img/new-post.webp" alt="The new ad: So many options… but which one looks better? Create a voting poll and decide together" width="900" height="1124">
+          <div class="ig-cta">Visit Lookflock <span>›</span></div>
+          <div class="ig-act">♡ ◯ ➤</div><div class="ig-cap"><b>lookflock</b> Can't choose? Ask the people you trust.</div>
+        </div></div></div>
+        <figcaption>Her doubt as the headline, and what to do about it</figcaption></figure>
+      <ul class="ticks ba-notes"><li>Leads with her problem: "which one looks better?"</li><li>Shows the bride in her moment of doubt, not a catalogue</li><li>Explains the action: create a poll, share it, decide together</li><li>"Visit Lookflock" replaces "Shop now"</li></ul>
+    </div>
+  </div>
+  <div class="fix rv">
+    <p class="fix-n">mid-fidelity wireframes</p>
+    <figure style="margin-top:14px"><div class="frame" style="background:#fff"><img src="img/wireframes.webp" alt="Mid-fidelity wireframes: hero with video and voice-over, brand logos, related dresses, and two paths: want to see more options, or select with your trusted people; plus the create-a-poll modal" width="1200" height="710"></div><figcaption>Hero with a voice-over video, a brand bar, and two clear paths: "Select with your trusted people" or "Want to see more options?"</figcaption></figure>
+  </div>
+</section>
+
+<!-- DAY 5 -->
+<section class="wrap">
+  <div class="head rv">
+    <p class="day">Day 5 · Ship the prototype</p>
+    <h2 class="h2">A homepage that explains itself, and a video that shows it.</h2>
+    <p class="body">On the last day I turned the wireframes into the final web prototype and produced the hero video, fixing the website and the process in the order a visitor meets them.</p>
+  </div>
+  <div class="split rv">
+    <div>
+      <p class="fix-n">the website</p>
+      <h3 class="h2" style="font-size:clamp(28px,3vw,40px);margin-top:10px">Right place, in one glance.</h3>
+      <ul class="ticks"><li>"For brides with too many good options" names the audience</li><li>The headline states the problem and the answer</li><li>One clear call to action: Choose my photos</li><li>A short video with voice-over explains the whole idea</li><li>Bridal brands and wedding looks replace casual wear</li></ul>
+    </div>
+    <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>lookflock.com · after</span></div><img src="img/new-hero.webp" alt="New hero section" width="1600" height="999"></div></figure>
+  </div>
+  <div class="fix rv">
+    <p class="fix-n">the process</p>
+    <h3 class="h2" style="font-size:clamp(28px,3vw,40px);margin:10px 0 24px">Shown before anyone has to ask.</h3>
+    <figure><div class="frame"><img src="img/v-steps.webp" alt="Three phones: add your looks, ask and share on WhatsApp, see what they pick" width="800" height="500"></div><figcaption>Add your looks → ask and share → see what they pick</figcaption></figure>
+  </div>
+  <div class="split rev fix rv">
+    <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>lookflock.com · fresh picks</span></div><img src="img/family.webp" alt="Fresh picks from top brands, tagged by occasion" width="1600" height="996"></div></figure>
+    <div>
+      <p class="fix-n">room for the family</p>
+      <h3 class="h2" style="font-size:clamp(28px,3vw,40px);margin-top:10px">Sidra still has a place.</h3>
+      <ul class="ticks"><li>"Fresh picks" tagged by occasion: Mehndi, Barat, Walima</li><li>"Not loving the suggestions?" leads to more looks</li><li>"Add to poll" turns browsing back into a decision</li></ul>
+    </div>
+  </div>
+  <figure class="fix rv">
+    <p class="fix-n" style="margin-bottom:14px">the hero video, storyboarded</p>
+    <div class="frame" style="background:#fff"><img src="img/storyboard.webp" alt="Ten-frame storyboard: stuck between options, ask your people, add looks, share, see results, decide" width="1076" height="845"></div>
+  </figure>
+</section>
+
+<!-- LEARNED -->
+<section class="wrap">
+  <div class="head rv">
+    <p class="day">After the sprint · What I learned</p>
+    <h2 class="h2">Start from where people come from, not from the page.</h2>
+  </div>
+  <ol class="insights rv">
+    <li><span class="tn">1</span><b>Test the whole journey</b><p>The page looked fine on its own. The problem only showed up when I started from the Instagram post.</p></li>
+    <li><span class="tn">2</span><b>The real problem hides</b><p>Usability issues were symptoms. The root cause was attracting the wrong mindset.</p></li>
+    <li><span class="tn">3</span><b>Adapt when users are hard to reach</b><p>When I couldn't find brides, bridal shops and competitor research gave me the next best evidence.</p></li>
+  </ol>
+  <div class="moves rv">
+    <p class="hand" style="font-size:24px;color:var(--ink-3);margin-bottom:10px">what I would test next</p>
+    <p>Could brides say what Lookflock does in five seconds, and create a poll without help?</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="row">
+      <p class="big">Thanks for reading.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="pill" href="/#work">More work →</a>
+      </div>
+    </div>
+    <div class="base"><span>© 2026 Adil Younas</span><span>adiluxdesigner@gmail.com</span></div>
+  </div>
+</footer>
+
+<script>
+{
+  const dz = document.getElementById('dots');
+  if (dz) dz.innerHTML = Array.from({length:300}, (_, i) => ((i*37+11)%100) < 11 ? '<i class="st"></i>' : '<i></i>').join('');
+}
+{
+  const els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach(e => e.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(e => io.observe(e));
+  }
+}
+</script>
+</body>
+</html>
