@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import Layout from '../layout/Layout';
 import initQuranCaseStudyInteractions from './QuranCaseStudyInteractions';
 import './QuranCaseStudy.css';
@@ -51,7 +50,7 @@ const QuranCaseStudy = () => {
     <div className="caseStudy-page" ref={rootRef}>
       <header className="top">
         <div className="top-inner">
-          <Link to="/" className="brand-link"><span className="brand">Adil Younas</span></Link>
+          <a href="/" className="brand-link"><span className="brand">Adil Younas</span></a>
           {" "}
           <nav>
             <a href="#overview">

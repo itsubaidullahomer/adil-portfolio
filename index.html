@@ -1,48 +1,271 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Adil Younas — UI/UX Designer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
-    <style>
-      @font-face {
-        font-family: "Neulis Cursive Bold";
-        src: url("/fonts/fonnts.com-Neulis_Cursive_Bold.otf")
-          format("opentype");
-        font-weight: bold;
-        font-style: normal;
-      }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adil Younas — Product Designer</title>
+<meta name="description" content="Adil Younas is a product designer with 4 years across SaaS, healthcare and consumer apps. Research-led work, shipped to 1M+ users.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Adil Younas — Product Designer">
+<meta property="og:description" content="Product designer with 4 years across SaaS, healthcare and consumer apps. Research-led work, shipped to 1M+ users.">
+<meta property="og:image" content="https://adil-portfolio-8ck.pages.dev/home/og.jpg">
+<meta property="og:url" content="https://adil-portfolio-8ck.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%23ECECE9'%3EAY%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/home/style.css">
+</head>
+<body>
 
-      @font-face {
-        font-family: "Neulis Cursive";
-        src: url("/fonts/Neulis-SemiBold.otf")
-          format("opentype");
-        font-weight: bold;
-        font-style: normal;
-      }
+<header class="nav" id="nav">
+  <a href="#top" class="brand">Adil Younas</a>
+  <nav aria-label="Main">
+    <a href="#work"><sup>01</sup>Work</a>
+    <a href="#about"><sup>02</sup>About</a>
+    <a href="#contact"><sup>03</sup>Contact</a>
+  </nav>
+</header>
 
-      .custom-font {
-        font-family: "Neulis Cursive Bold", cursive, sans-serif;
-      }
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <h1 class="sr-only">Hello, I'm Adil Younas, Product Designer</h1>
+  <canvas class="word-base" aria-hidden="true"></canvas>
+  <canvas class="word-reveal" aria-hidden="true"></canvas>
+  <div class="hero-top">
+    <p>Product designer. I turn messy research into products people come back to.</p>
+    <a class="pill" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="hero-bottom">
+    <span>(2026)</span>
+    <span class="hero-role">Product Designer · UI/UX</span>
+    <a href="#work" class="hero-cta">View selected work <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
 
-      .neulis-cursive {
-        font-family: "Neulis Cursive", sans-serif;
-      }
-    </style>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!-- INTRO -->
+<section class="intro wrap">
+  <p class="label">(Intro)</p>
+  <p class="intro-text reveal-words">I'm Adil Younas, a product designer with 4 years across SaaS, healthcare and consumer apps. I lead with research, design for the people who struggle most, and <span class="mark">measure whether it worked.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13C60 6 120 15 180 9s90 2 116 0"/></svg></span></p>
+  <dl class="stats">
+    <div><dt>1M+</dt><dd>downloads on Quran For All, the app whose redesign I led</dd></div>
+    <div><dt>0% → 92%</dt><dd>save-for-later completion after launch</dd></div>
+    <div><dt>2.1 → 4.5</dt><dd>player ease rating, out of 5</dd></div>
+  </dl>
+</section>
+
+<!-- SELECTED WORK -->
+<section class="work wrap" id="work">
+  <div class="sec-head">
+    <p class="label">(01) Selected work</p>
+    <h2 class="h2 split">Case studies with the research, the decisions and the results.</h2>
+  </div>
+
+  <article class="flag">
+    <a class="flag-img frame" href="/caseStudy" target="_blank" rel="noopener">
+      <img src="/home/img/qfa.webp" alt="Quran For All redesign: new home and discovery screens" loading="lazy">
+    </a>
+    <div class="flag-body">
+      <p class="meta">Lead Product Designer · 2026 · Shipped to iOS &amp; Android</p>
+      <h3 class="h3">Quran For All</h3>
+      <p class="lede">Rebuilding a daily habit for 200,000 listeners around two things: find and return.</p>
+      <div class="pa">
+        <div><h4>Problem</h4><p>20,000 lectures sat behind 19 look-alike tiles, daily features hid in a three-dot menu, and the most-used screen, the player, was rated lowest at 2.1/5.</p></div>
+        <div><h4>Approach</h4><p>A UX audit, a bilingual survey (~1,900 responses) and 6 moderated sessions surfaced three intents: Find, Return, Explore. They became a four-tab navigation, a dashboard-style Home and a real player.</p></div>
+      </div>
+      <dl class="results">
+        <div><dt>0% → 92%</dt><dd>save-for-later completion</dd></div>
+        <div><dt>0% → 88%</dt><dd>“is this saved?” first click</dd></div>
+        <div><dt>4.0 → 0.3</dt><dd>seek errors per task</dd></div>
+        <div><dt>2.1 → 4.5</dt><dd>player ease, out of 5</dd></div>
+      </dl>
+      <p class="note hand">↑ re-tested on the same tasks after launch</p>
+      <div class="flag-foot">
+        <span class="small">Team of 4 · 8 months · 12 min read</span>
+        <a class="btn" href="/caseStudy" target="_blank" rel="noopener">Read the case study <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article>
+
+  <article class="flag flip">
+    <a class="flag-img frame" href="/lookflock/" target="_blank" rel="noopener">
+      <img src="/images/lookflock-ad.webp" alt="Redesigned Lookflock ad: a bride unsure which dress looks better" loading="lazy">
+    </a>
+    <div class="flag-body">
+      <p class="meta">Product Designer · 2026 · 5-day sprint</p>
+      <h3 class="h3">Lookflock</h3>
+      <p class="lede">From 300 confused clicks to a poll the whole family can answer.</p>
+      <div class="pa">
+        <div><h4>Problem</h4><p>More than 300 people tapped one Instagram ad in a night, and most left within seconds. The ad pulled in people looking for more dresses, not the bride who couldn't choose between hers.</p></div>
+        <div><h4>Approach</h4><p>A landing page audit, bridal shop interviews and competitor research showed where the journey broke. I then redesigned the ad, the homepage and the poll flow.</p></div>
+      </div>
+      <div class="flag-foot">
+        <span class="small">5 days · New ad, homepage, poll flow and hero video</span>
+        <a class="btn" href="/lookflock/" target="_blank" rel="noopener">Read the case study <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article>
+
+  <div class="duo">
+    <article class="case">
+      <a class="case-img frame" href="https://search-companion.vercel.app/" target="_blank" rel="noopener"><img src="/home/img/talent.webp" alt="Talent AI WhatsApp job assistant" loading="lazy"></a>
+      <p class="meta">Product Designer · 2024 · MVP</p>
+      <h3 class="h3s">Talent AI</h3>
+      <p>A WhatsApp chatbot that guides job seekers to personalised opportunities. Research with 40+ survey participants and 8+ interviews shaped the conversation design; a working MVP shipped in 4 months.</p>
+      <a class="link" href="https://search-companion.vercel.app/" target="_blank" rel="noopener">View case study ↗</a>
+    </article>
+    <article class="case">
+      <a class="case-img frame" href="https://google-podcast-eta.vercel.app" target="_blank" rel="noopener"><img src="/home/img/podcast.webp" alt="Google Podcasts redesign" loading="lazy"></a>
+      <p class="meta">Concept redesign · 2023</p>
+      <h3 class="h3s">Google Podcasts</h3>
+      <p>A usability audit and user research behind a more intuitive, more engaging listening experience, from discovery to playback.</p>
+      <a class="link" href="https://google-podcast-eta.vercel.app" target="_blank" rel="noopener">View case study ↗</a>
+    </article>
+  </div>
+</section>
+
+<!-- WEB -->
+<section class="web wrap">
+  <div class="sec-head row">
+    <p class="label">(02) Web design</p>
+    <h2 class="h2 split">Marketing sites and redesigns.</h2>
+  </div>
+  <div class="sites">
+    <a class="site" href="https://viloi.com/" target="_blank" rel="noopener">
+      <div class="browser frame"><div class="bar"><i></i><i></i><i></i><span>viloi.com</span></div><img src="/home/img/viloi.webp" alt="Viloi homepage" loading="lazy"></div>
+      <div class="site-meta"><h3>Viloi</h3><span>AI workspace · Live site</span></div>
+    </a>
+    <a class="site" href="https://kdh-residential-preview.researchfigma.workers.dev/" target="_blank" rel="noopener">
+      <div class="browser frame"><div class="bar"><i></i><i></i><i></i><span>KDH Residential</span></div><img src="/home/img/kdh.webp" alt="KDH Residential Designs homepage" loading="lazy"></div>
+      <div class="site-meta"><h3>KDH Residential Designs</h3><span>Custom home design · Redesign</span></div>
+    </a>
+    <a class="site" href="https://rds-home-design-preview.researchfigma.workers.dev/" target="_blank" rel="noopener">
+      <div class="browser frame"><div class="bar"><i></i><i></i><i></i><span>Residential Designed Solutions</span></div><img src="/home/img/rds.webp" alt="Residential Designed Solutions homepage" loading="lazy"></div>
+      <div class="site-meta"><h3>Residential Designed Solutions</h3><span>Home design studio · Redesign</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- MORE -->
+<section class="more wrap">
+  <div class="sec-head row">
+    <p class="label">(03) More projects</p>
+    <h2 class="h2 split">Shipped with teams.</h2>
+  </div>
+  <ul class="list" id="list">
+    <li><a href="https://linkedunion.com/" target="_blank" rel="noopener" data-img="/home/img/img9-linkedunion.svg"><span class="l-title">LinkedUnion</span><span class="l-what">Website &amp; mobile app for labour unions</span><span class="l-tag">Mobile · Community</span><span class="l-yr">2024</span><span class="l-go" aria-hidden="true">↗</span></a></li>
+    <li><a href="https://www.americanexpress.com.sa/" target="_blank" rel="noopener" data-img="/home/img/img8-amex.svg"><span class="l-title">American Express KSA</span><span class="l-what">Website &amp; app design support</span><span class="l-tag">FinTech</span><span class="l-yr">2024</span><span class="l-go" aria-hidden="true">↗</span></a></li>
+    <li><a href="https://avialdosolutions.com/" target="_blank" rel="noopener" data-img="/home/img/img7.svg"><span class="l-title">Avialdo Solutions</span><span class="l-what">Website for an AI &amp; digital product agency</span><span class="l-tag">Agency</span><span class="l-yr">2024</span><span class="l-go" aria-hidden="true">↗</span></a></li>
+    <li><a href="https://www.amazon.com/dp/B0CCRWTM9J" target="_blank" rel="noopener" data-img="/home/img/img1-alarm.svg"><span class="l-title">Alarm Clock</span><span class="l-what">Fire TV &amp; tablet app with touch alarm controls</span><span class="l-tag">TV · UI</span><span class="l-yr">2024</span><span class="l-go" aria-hidden="true">↗</span></a></li>
+  </ul>
+  <div class="peek" aria-hidden="true"><img alt=""></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-stage">
+    <p class="label about-label">(04) About me</p>
+    <p class="about-hint hand">keep scrolling ↓</p>
+    <div class="orbit" id="orbit"><img class="me" src="/home/img/adil.webp" alt="Adil Younas" width="800" height="1010"></div>
+    <article class="bio" id="bio">
+      <p class="label">About · Story</p>
+      <h2 class="bio-h">Good design starts with understanding people.</h2>
+      <p>I'm Adil, a product designer with 4 years of experience designing SaaS, healthcare and business web applications. I started out sketching and telling stories visually, and I still work the same way: understand the person first, then shape the idea into user flows, wireframes, prototypes and polished interfaces in Figma.</p>
+      <p class="p2">I'm always asking why a user hesitated, what confused them, and how it could be simpler. What excites me most is the psychology behind design: how one small interaction can make someone feel understood, and how clarity can remove frustration.</p>
+      <p class="kicker">Some of my ideas get built. Some stay locked in a notebook. But every one starts the same way: <em>by noticing someone struggle.</em></p>
+      <dl class="facts">
+        <div><dt>Experience</dt><dd>4 years</dd></div>
+        <div><dt>Focus</dt><dd>SaaS · Healthcare · Business apps</dd></div>
+        <div><dt>Toolkit</dt><dd>Figma · Prototyping · Vibe coding</dd></div>
+        <div><dt>Open to</dt><dd>UI/UX &amp; product roles · Remote / hybrid</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ORIGIN -->
+<section class="origin wrap" id="origin">
+  <div class="origin-grid">
+    <div class="origin-side">
+      <p class="label">(05) Origin</p>
+      <h2 class="h2 split">A groan knocked my mind.</h2>
+      <p class="hand side-note">a true story, and the moment that changed how I see problems</p>
+    </div>
+    <div class="story">
+      <p>It was a Thursday night in winter, the kind of cold that settles into your bones. It was my brother's discharge day.</p>
+      <p>I stood at the hospital entrance beside my father, our breath fogging under the yellow glow of the streetlights. The glass doors slid open, and they wheeled my brother out on a hospital stretcher. His arm was bound, his hip fractured, and every small bump of the wheels pulled a low groan out of him.</p>
+      <p>An ambulance waited at the curb. The rescue team stepped out, swung open its back doors, and pulled out their own stretcher. This was the moment he had to be moved from one to the other.</p>
+      <p>Then I watched them ask him to bend, to fold his broken body into a near-squat, just to get inside.</p>
+      <p class="what" aria-label="What?">What?</p>
+      <p class="q">I stood frozen as questions flooded my mind. Why does it have to be this way? Why isn't there a seat that can turn, swivel, and lift, a seat that becomes a stretcher, so no patient ever has to be forced into a position their body cannot bear?</p>
+    </div>
+  </div>
+  <div class="think">
+    <h3 class="label">How my mind moved that night, and still does on every project</h3>
+    <ol>
+      <li><span class="tn hand">1</span><b>Notice</b><p>A groan at every bump. A small signal that something in the system was hurting someone.</p></li>
+      <li><span class="tn hand">2</span><b>Question</b><p>Why does a patient with a fractured hip have to bend? Who decided that, and is it really necessary?</p></li>
+      <li><span class="tn hand">3</span><b>Reframe</b><p>The problem wasn't my brother's body. It was the moment between two stretchers that nobody had designed for.</p></li>
+      <li><span class="tn hand">4</span><b>Imagine</b><p>A seat that can turn, swivel and lift, and become a stretcher. Design that bends so people don't have to.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- HOW I WORK -->
+<section class="how wrap">
+  <div class="sec-head">
+    <p class="label">(06) How I work</p>
+    <h2 class="h2 split">Listen first, decide in the open, measure after launch.</h2>
+  </div>
+  <ol class="steps">
+    <li><span class="num hand">1</span><h3>Listen first</h3><p>Audits, surveys and moderated sessions before a single pixel. On Quran For All: ~1,900 responses and 6 sessions.</p></li>
+    <li><span class="num hand">2</span><h3>Find the intent</h3><p>Synthesise into a few clear intents, like Find, Return and Explore, and build the structure around them.</p></li>
+    <li><span class="num hand">3</span><h3>Prototype &amp; decide</h3><p>Flows, wireframes and prototypes in Figma, with explicit trade-offs, including what not to change.</p></li>
+    <li><span class="num hand">4</span><h3>Ship &amp; measure</h3><p>Production-ready components for handoff, then the same tasks re-tested against the shipped build.</p></li>
+  </ol>
+  <div class="principles">
+    <h3 class="label">Principles I design by</h3>
+    <ul>
+      <li><b>Design for the edges.</b> Start with those who struggle most. Their success is everyone's success.</li>
+      <li><b>Question the pattern.</b> “Always done” isn't always right. Better patterns await.</li>
+      <li><b>Share the stumbles.</b> Mistakes are data. Talk openly about what didn't work.</li>
+      <li><b>Skin in the game.</b> Your designs speak for you. Design responsibly.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<!-- CONTACT -->
+<footer class="contact" id="contact">
+  <div class="contact-top wrap">
+    <p class="label">(07) Contact</p>
+    <p class="contact-line">Open to product design roles, remote or hybrid.</p>
+  </div>
+  <div class="contact-links wrap">
+    <a class="email" href="mailto:adiluxdesigner@gmail.com">adiluxdesigner@gmail.com</a>
+    <div class="cl">
+      <a href="https://www.linkedin.com/in/itsadilyounas/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://wa.me/923244930698" target="_blank" rel="noopener">WhatsApp +92 324 4930698</a>
+      <a href="/Adil_UIUX_Designer_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a>
+    </div>
+  </div>
+  <div class="foot wrap">
+    <span>© 2026 Adil Younas</span>
+    <span class="hand">sketched first, always</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+  <div class="contact-word">
+    <canvas class="word-base" aria-hidden="true"></canvas>
+    <canvas class="word-reveal" aria-hidden="true"></canvas>
+    <h2 class="sr-only">Let's build something</h2>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="/home/main.js"></script>
+</body>
 </html>
